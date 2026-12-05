@@ -41,11 +41,14 @@ export default function ResumeModal({ isOpen, onClose, onShowToast }) {
 
   if (!isOpen) return null;
 
-  const handlePrintOrDownload = () => {
-    onShowToast?.("Generating clean PDF document...");
-    setTimeout(() => {
-      window.print();
-    }, 150);
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = "/Abdullah-Redoan-Full-Stack-Developer-Resume.pdf";
+    link.download = "Abdullah-Redoan-Full-Stack-Developer-Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    onShowToast?.("Resume download started.");
   };
 
   return (
@@ -72,12 +75,12 @@ export default function ResumeModal({ isOpen, onClose, onShowToast }) {
 
           <div className="flex items-center gap-2.5">
             <button
-              onClick={handlePrintOrDownload}
+              onClick={handleDownload}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#6366F1] hover:bg-indigo-600 active:bg-indigo-700 shadow-md shadow-indigo-500/25 transition-all cursor-pointer"
-              title="Save as PDF or Print"
+              title="Download resume PDF"
             >
               <Download className="w-4 h-4" />
-              <span>Download / Save as PDF</span>
+              <span>Download Resume</span>
             </button>
 
             <button

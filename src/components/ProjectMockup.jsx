@@ -1,15 +1,24 @@
 "use client";
 
-import { TrendingUp, Activity, Layers, ArrowUpRight, Search, Check, Flame, Star, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import {
+  TrendingUp,
+  Activity,
+  Layers,
+  Search,
+  Check,
+  Flame,
+  Star,
+  ShoppingBag,
+} from "lucide-react";
 
-export default function ProjectMockup({ type }) {
+function MockupByType({ type }) {
   if (type === "bazar-dor") {
     return (
-      <div className="w-full h-48 sm:h-56 bg-linear-to-br` from-slate-900 via-emerald-950/60 to-slate-950 p-4 flex flex-col justify-between text-white font-sans select-none overflow-hidden relative border-b border-emerald-500/20">
-        {/* Subtle decorative grid */}
+      <div className="w-full h-48 sm:h-56 bg-linear-to-br from-slate-900 via-emerald-950/60 to-slate-950 p-4 flex flex-col justify-between text-white font-sans select-none overflow-hidden relative border-b border-emerald-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(#10B981_1px,transparent_1px)] bg-size-[16px_16px] opacity-15" />
 
-        {/* Mock Top bar */}
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-bold text-xs">
@@ -25,7 +34,6 @@ export default function ProjectMockup({ type }) {
           </span>
         </div>
 
-        {/* Mock Data Tickers */}
         <div className="relative z-10 grid grid-cols-3 gap-2 my-auto">
           <div className="p-2 rounded-xl bg-slate-900/90 border border-emerald-500/30 backdrop-blur-sm">
             <span className="text-[10px] text-slate-400 block">Onions (দেশি)</span>
@@ -46,7 +54,6 @@ export default function ProjectMockup({ type }) {
           </div>
         </div>
 
-        {/* Mock Bottom Chart Sparkline */}
         <div className="relative z-10 flex items-center justify-between pt-1 border-t border-slate-800/80 text-[10px] text-slate-400">
           <div className="flex items-center gap-1.5 text-emerald-400">
             <TrendingUp className="w-3.5 h-3.5" />
@@ -63,7 +70,6 @@ export default function ProjectMockup({ type }) {
       <div className="w-full h-48 sm:h-56 bg-linear-to-br from-slate-900 via-indigo-950/70 to-purple-950/70 p-4 flex flex-col justify-between text-white font-sans select-none overflow-hidden relative border-b border-[#6366F1]/20">
         <div className="absolute inset-0 bg-[radial-gradient(#6366F1_1px,transparent_1px)] bg-size-[16px_16px] opacity-15" />
 
-        {/* Mock Top Bar */}
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-[#6366F1] flex items-center justify-center text-white">
@@ -77,7 +83,6 @@ export default function ProjectMockup({ type }) {
           </div>
         </div>
 
-        {/* Mock Workout Log Card */}
         <div className="relative z-10 bg-slate-900/90 border border-[#6366F1]/30 rounded-xl p-3 backdrop-blur-sm space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-white">Push Day &middot; Bench Press</span>
@@ -99,7 +104,6 @@ export default function ProjectMockup({ type }) {
           </div>
         </div>
 
-        {/* Mock Persistence Footer */}
         <div className="relative z-10 flex items-center justify-between text-[10px] text-slate-400">
           <span className="flex items-center gap-1 text-emerald-400 font-mono">
             <Check className="w-3 h-3" /> Offline LocalStorage Synced
@@ -110,12 +114,11 @@ export default function ProjectMockup({ type }) {
     );
   }
 
-  // devstack
+  // Default mockup (devstack and any project without a custom mockup/screenshot)
   return (
     <div className="w-full h-48 sm:h-56 bg-linear-to-br from-slate-900 via-blue-950/60 to-indigo-950 p-4 flex flex-col justify-between text-white font-sans select-none overflow-hidden relative border-b border-blue-500/20">
       <div className="absolute inset-0 bg-[radial-gradient(#3B82F6_1px,transparent_1px)] bg-size-[16px_16px] opacity-15" />
 
-      {/* Mock Top bar */}
       <div className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
@@ -132,7 +135,6 @@ export default function ProjectMockup({ type }) {
         </div>
       </div>
 
-      {/* Mock Stack pills */}
       <div className="relative z-10 flex flex-wrap gap-1.5 my-auto">
         <span className="text-xs font-mono px-2 py-1 rounded-lg bg-slate-800/90 border border-blue-400/40 text-blue-300">
           ⚡ Next.js App Router
@@ -148,7 +150,6 @@ export default function ProjectMockup({ type }) {
         </span>
       </div>
 
-      {/* Mock Bottom */}
       <div className="relative z-10 flex items-center justify-between pt-1 border-t border-slate-800/80 text-[10px] text-slate-400">
         <div className="flex items-center gap-1 text-indigo-300">
           <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
@@ -160,3 +161,25 @@ export default function ProjectMockup({ type }) {
   );
 }
 
+export default function ProjectMockup({ project, type }) {
+  const [imageError, setImageError] = useState(false);
+  const screenshot = project?.screenshot;
+  const resolvedType = type || project?.id || project?.imagePlaceholder?.type;
+
+  if (screenshot && !imageError) {
+    return (
+      <div className="relative w-full h-48 sm:h-56 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
+        <Image
+          src={screenshot}
+          alt={`${project?.title || "Project"} screenshot`}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          onError={() => setImageError(true)}
+        />
+      </div>
+    );
+  }
+
+  return <MockupByType type={resolvedType} />;
+}

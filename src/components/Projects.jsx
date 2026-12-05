@@ -44,9 +44,9 @@ export default function Projects() {
               key={project.id}
               className="group flex flex-col bg-white dark:bg-[#1E293B] rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-[#6366F1] dark:hover:border-[#6366F1] shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden hover:-translate-y-1.5"
             >
-              {/* Project Image Placeholder / Application Mockup Preview */}
+              {/* Project screenshot / mockup preview */}
               <div className="relative overflow-hidden">
-                <ProjectMockup type={project.id} />
+                <ProjectMockup project={project} />
 
                 {/* Hover overlay with quick preview pill */}
                 <div className="absolute inset-0 bg-[#0F172A]/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">

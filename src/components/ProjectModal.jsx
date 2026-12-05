@@ -70,9 +70,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
         {/* Scrollable Content Body */}
         <div className="overflow-y-auto px-6 py-6 space-y-6">
-          {/* Visual Application Mockup Banner */}
+          {/* Visual Application Screenshot / Mockup Banner */}
           <div className="rounded-2xl overflow-hidden shadow-inner border border-slate-200 dark:border-slate-800">
-            <ProjectMockup type={project.id} />
+            <ProjectMockup project={project} />
           </div>
 
           {/* Title & Tagline */}

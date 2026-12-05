@@ -12,15 +12,9 @@ import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/Icons";
 import { personalInfo } from "@/data/portfolioData";
 import Image from "next/image";
 
-export default function Hero({ onOpenResume, onShowToast }) {
-  const handleDownloadDirect = (e) => {
-    e.preventDefault();
-    if (onOpenResume) {
-      onOpenResume();
-    } else {
-      onShowToast?.("Resume downloaded successfully!");
-    }
-  };
+const RESUME_FILE = "/Abdullah-Redoan-Full-Stack-Developer-Resume.pdf";
+
+export default function Hero() {
 
   return (
     <section
@@ -70,13 +64,14 @@ export default function Hero({ onOpenResume, onShowToast }) {
 
             {/* Call to Actions */}
             <div className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
-              <button
-                onClick={handleDownloadDirect}
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#6366F1] hover:bg-indigo-600 active:bg-indigo-700 shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 cursor-pointer"
+              <a
+                href={RESUME_FILE}
+                download="Abdullah-Redoan-Full-Stack-Developer-Resume.pdf"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#6366F1] hover:bg-indigo-600 active:bg-indigo-700 shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
               >
                 <Download className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
                 <span>Download Resume</span>
-              </button>
+              </a>
 
               <a
                 href="#projects"

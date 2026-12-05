@@ -42,15 +42,35 @@ export default function Contact({ onShowToast }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate async message delivery
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject || "New portfolio contact message",
+          message: formState.message,
+          from_name: "Portfolio Contact Form",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to send message.");
+      }
+
       setIsSuccess(true);
-      onShowToast?.("Thank you! Your message has been received.");
+      onShowToast?.("Thank you! Your message has been sent.");
       setFormState({
         name: "",
         email: "",
@@ -60,7 +80,11 @@ export default function Contact({ onShowToast }) {
       setTimeout(() => {
         setIsSuccess(false);
       }, 5000);
-    }, 1000);
+    } catch (error) {
+      onShowToast?.(error.message || "Could not send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
